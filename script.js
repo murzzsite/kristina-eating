@@ -200,7 +200,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FP9E3PLEF2'
     few: {
       kicker: 'С чего начать',
       title: 'Сессия, 50 минут',
-      why: 'Разберём, из чего складывается ваш круг, и решим, что дальше. Если хочется начать совсем мягко, есть стартовый формат за 1 000 ₽.',
+      why: 'Разберём, из чего складывается ваш круг, и решим, что дальше. Если хочется начать совсем мягко, есть семинар-практикум за 1 000 ₽.',
       sum: '5 000 ₽', note: 'за сессию, 50 минут', fmt: 'Сессия, 50 минут, 5 000 ₽'
     },
     many: {
@@ -271,6 +271,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FP9E3PLEF2'
     if (!form.consent.checked) { note.textContent = 'Нужно согласие на обработку данных'; return; }
     delete payload.consent;
     if (!payload.sostav) delete payload.sostav;
+    if (!payload.promo) delete payload.promo;
     btn.disabled = true;
     btn.textContent = 'Отправляем…';
     note.textContent = '';
